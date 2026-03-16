@@ -1,10 +1,12 @@
 import express from 'express';
 import 'dotenv/config';
-import { sequelize } from "./models/index.js";
+import { typeRouter } from './routers/type.router.js';
 
 const app = express()
 
 app.use(express.json());
+
+app.use("/types", typeRouter);
 
 
 
