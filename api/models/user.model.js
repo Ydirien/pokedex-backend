@@ -15,7 +15,7 @@ User.init(
             allowNull: false
         },
         role: {
-            type: DataTypes.ENUM(["member", "admin"]), // seules les valeurs "member" et "admin" seront acceptées ici
+            type: DataTypes.ENUM(["member", "admin"]),
             allowNull: false,
             defaultValue: "member"
         }
