@@ -10,7 +10,7 @@ export const typeController = {
     // consulter la page récapitulative d'un type
     async getById(req,res) {
         const type = await Type.findByPk(req.params.id)
-        if (!types){
+        if (!type){
             return res.status(404).json({error: "Type not found"});
         }
         res.status(200).json(type);

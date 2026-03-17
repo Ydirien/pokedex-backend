@@ -13,6 +13,6 @@ export const pokemonController = {
         if (!pokemon){
             return res.status(404).json({error: "Pokemon not found"});
         }
-        res.status(200).json(Pokemon);
+        res.status(200).json(pokemon);
     }
 };

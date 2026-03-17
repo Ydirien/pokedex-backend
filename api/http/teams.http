@@ -2,14 +2,16 @@
 GET http://localhost:3000/teams
 
 ### Récupérer une équipe par ID
-GET http://localhost:3000/teams/1
+GET http://localhost:3000/teams/2
 
 ### Créer une équipe
 POST http://localhost:3000/teams
 Content-Type: application/json
 
 {
-    "name": "Team Rocket"
+    "name": "Team jévraimenpavoté",
+    "description": "c'est une équipe qui ne vote jamais !",
+    "user_id": 3
 }
 
 ### Modifier une équipe (changer le nom)
@@ -29,7 +31,7 @@ Content-Type: application/json
 }
 
 ### Retirer un Pokémon d'une équipe
-DELETE http://localhost:3000/teams/1/pokemons/1
+DELETE http://localhost:3000/teams/2/pokemons/1
 
 ### Supprimer une équipe
-DELETE http://localhost:3000/teams/1
+DELETE http://localhost:3000/teams/3
