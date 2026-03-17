@@ -1,7 +1,7 @@
 import { User } from "./user.model.js";
 import { Pokemon } from "./pokemon.model.js";
 import { Team } from "./team.model.js";
-import { Type } from "./type.model.js"
+import { Type } from "./type.model.js";
 import { sequelize } from "./sequelize.client.js";
 
 Pokemon.belongsToMany(Type, {
@@ -33,14 +33,14 @@ Team.belongsToMany(Pokemon, {
 });
 
 User.hasMany(Team, {
-    foreignKey: "team_id",
+    foreignKey: "user_id",
     as: "teams"
 });
 
-Team.belongsTo(User,{
+Team.belongsTo(User, {
     foreignKey: "user_id",
     as: "user"
-})
+});
 
 
-export { User, Team , Pokemon, Type, sequelize };
+export { User, Team, Pokemon, Type, sequelize };

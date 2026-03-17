@@ -53,8 +53,7 @@ export const teamController = {
             return res.status(404).json({error:"Team not found"});
         }
         await team.removePokemon(pokemonId)
-        res.status(200).json({ message : "Pokemon removed from team" }
-)
+        res.status(200).json({ message: "Pokemon removed from team" });
     },
     // supprimer une équipe
     async deleteById (req,res) {

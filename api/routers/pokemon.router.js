@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { pokemonController } from "../controllers/pokemon.controller"
+import { pokemonController } from "../controllers/pokemon.controller.js"
 
 export const pokemonRouter = Router();
 
