@@ -14,11 +14,6 @@ User.init(
             type: DataTypes.TEXT,
             allowNull: false
         },
-        role: {
-            type: DataTypes.ENUM(["member", "admin"]),
-            allowNull: false,
-            defaultValue: "member"
-        }
     },
     {
         sequelize,

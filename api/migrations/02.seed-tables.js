@@ -36,7 +36,6 @@ try {
     // --- User ---
     const user = await User.create({
         username: "gaetan",
-        email: "gaetan@example.com",
         password: "test"
     });
 
