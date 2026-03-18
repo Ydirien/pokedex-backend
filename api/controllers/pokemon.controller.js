@@ -31,9 +31,39 @@ export const pokemonController = {
         res.status(200).json(pokemon)
     },
 
-    // async compare (req,res) {
-    //     const pokemon = await Pokemon.findAll({
-    //         where: { id = {id1 = req.params.id,id2 = req.params.id}}
-    //     })
-    // }
+    // Comparer deux Pokémons
+    async comparePokemon (req,res) {
+        const {id1 , id2} = req.params;
+
+        const pokemon1 = await Pokemon.findByPk(id1);
+        const pokemon2 = await Pokemon.findByPk(id2);
+
+        if (!pokemon1 || !pokemon2) {
+            return res.status(404).json({error : "Pokemon not found"})
+        }
+        const keysToCompare = [
+                "name",
+                "type",
+                "hp",
+                "attack",
+                "defense",
+                "speed"
+            ];
+
+        const differences = {};
+
+        for (const key of keysToCompare) {
+            if (pokemon1[key] !== pokemon2[key]) {
+                differences[key] = {
+                    pokemon1: pokemon1[key],
+                    pokemon2: pokemon2[key]
+                };
+            }
+        }
+
+        return res.json({
+            identical: Object.keys(differences).length === 0,
+            differences
+        });
+    }
 };

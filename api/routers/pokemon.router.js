@@ -5,3 +5,4 @@ export const pokemonRouter = Router();
 
 pokemonRouter.get("/", pokemonController.getAll)
 pokemonRouter.get("/:id", pokemonController.getById)
+pokemonRouter.get("/search",pokemonController.searchPokemon)
