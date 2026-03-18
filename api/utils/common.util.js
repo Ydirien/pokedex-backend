@@ -1,3 +1,4 @@
+// Vérifie que le body respecte le schéma fourni
 export function checkBody(schema, body , res , next) {
     const validation = schema.validate(body);
     if (validation.error) {

@@ -8,10 +8,14 @@ export const typeController = {
         res.status(200).json(type)
     },
     // consulter la page récapitulative d'un type
-    async getById(req,res) {
-        const type = await Type.findByPk(req.params.id)
-        if (!type){
-            return res.status(404).json({error: "Type not found"});
+    async getById(req, res) {
+        const type = await Type.findByPk(req.params.id, {
+            include: {
+                association: "pokemons"
+            }
+        });
+        if (!type) {
+            return res.status(404).json({ error: "Type not found" });
         }
         res.status(200).json(type);
     }

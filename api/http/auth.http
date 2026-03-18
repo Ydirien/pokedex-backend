@@ -1,17 +1,75 @@
-### Register user
+### REGISTER (inscription)
 POST http://localhost:3000/auth/register
 Content-Type: application/json
 
 {
-    "username": "jesus",
-    "password": "test"
+  "username": "gaetane",
+  "password": "test1234"
 }
 
-### Login user
+###
+# Après l'inscription, fais un LOGIN pour récupérer un token JWT.
+
+
+### LOGIN (connexion)
 POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-    "username": "jesus",
-    "password": "test"
+  "username": "gaetane",
+  "password": "test1234"
 }
+
+###
+# Copie le token reçu dans la variable ci-dessous :
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo1LCJpYXQiOjE3NzM3OTUxNDgsImV4cCI6MTc3Mzc5ODc0OH0.TMEEAFdSm3KPfK6uH8DQWJOx-GyNAyDa1Ft6UDnUerk
+
+
+### GET toutes les équipes de l'utilisateur connecté
+GET http://localhost:3000/teams
+Authorization: Bearer {{token}}
+
+
+### GET une équipe par ID
+GET http://localhost:3000/teams/8
+Authorization: Bearer {{token}}
+
+
+### CREATE une équipe
+POST http://localhost:3000/teams
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Nouvelle Team"
+}
+
+
+### UPDATE le nom d'une équipe
+PATCH http://localhost:3000/teams/11
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Team Modifiée"
+}
+
+
+### AJOUTER un Pokémon à une équipe
+POST http://localhost:3000/teams/7/pokemons
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "pokemonId": 2
+}
+
+
+### RETIRER un Pokémon d'une équipe
+DELETE http://localhost:3000/teams/7/pokemons/2
+Authorization: Bearer {{token}}
+
+
+### DELETE une équipe
+DELETE http://localhost:3000/teams/1
+Authorization: Bearer {{token}}
