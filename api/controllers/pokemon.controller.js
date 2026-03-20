@@ -1,4 +1,3 @@
-import { where } from "sequelize";
 import { Pokemon } from "../models/index.js";
 
 export const pokemonController = {

@@ -5,7 +5,7 @@ export const pokemonRouter = Router();
 
 /**
  * @swagger
- * /api/pokemons:
+ * /pokemons:
  *   get:
  *     summary: Récupère tous les pokémons
  *     tags:
@@ -18,7 +18,25 @@ export const pokemonRouter = Router();
 pokemonRouter.get("/", pokemonController.getAll)
 /**
  * @swagger
- * /api/pokemons/{id}:
+ * /pokemons/search:
+ *   get:
+ *     summary: Recherche un pokémon
+ *     tags:
+ *       - Pokemons
+ *     parameters:
+ *       - in: query
+ *         name: name
+ *         schema:
+ *           type: string
+ *         description: Nom du pokémon à rechercher
+ *     responses:
+ *       200:
+ *         description: Résultat de la recherche
+ */
+pokemonRouter.get("/search",pokemonController.searchPokemon)
+/**
+ * @swagger
+ * /pokemons/{id}:
  *   get:
  *     summary: Récupère un pokémon par son ID
  *     tags:
@@ -37,21 +55,3 @@ pokemonRouter.get("/", pokemonController.getAll)
  *         description: Pokémon non trouvé
  */
 pokemonRouter.get("/:id", pokemonController.getById)
-/**
- * @swagger
- * /api/pokemons/search:
- *   get:
- *     summary: Recherche un pokémon
- *     tags:
- *       - Pokemons
- *     parameters:
- *       - in: query
- *         name: name
- *         schema:
- *           type: string
- *         description: Nom du pokémon à rechercher
- *     responses:
- *       200:
- *         description: Résultat de la recherche
- */
-pokemonRouter.get("/search",pokemonController.searchPokemon)

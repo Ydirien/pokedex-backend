@@ -7,17 +7,17 @@ export const typeRouter = Router();
  * @swagger
  * /types:
  *   get:
- *     summary: Récupère tous les type
+ *     summary: Récupère tous les types
  *     tags:
  *       - Types
  *     responses:
  *       200:
- *         description: Liste de pokémons
+ *         description: Liste des types
  */
 typeRouter.get("/", typeController.getAll);
 /**
  * @swagger
- * /pokemons/{id}:
+ * /types/{id}:
  *   get:
  *     summary: Récupère un type par son ID
  *     tags:

@@ -6,11 +6,11 @@ export const teamRouter = Router();
 
 /**
  * @swagger
- * /types:
+ * /teams:
  *   get:
- *     summary: Récupère tous les type
+ *     summary: Récupère toute les team
  *     tags:
- *       - Types
+ *       - Teams
  *     responses:
  *       200:
  *         description: Liste de pokémons
@@ -18,11 +18,11 @@ export const teamRouter = Router();
 teamRouter.get("/", authenticate,teamController.getAll);
 /**
  * @swagger
- * /pokemons/{id}:
+ * /teams/{id}:
  *   get:
- *     summary: Récupère un type par son ID
+ *     summary: Récupère une team par son ID
  *     tags:
- *       - Types
+ *       - Teams
  *     parameters:
  *       - in: path
  *         name: id
